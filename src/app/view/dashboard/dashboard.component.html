@@ -1,0 +1,115 @@
+
+    <header class="top-bar">
+    <div class="left-section">
+      <button class="btn-menu" (click)="alternarMenu()">
+        <i class="bi bi-list"></i>
+      </button>
+
+     
+    </div>
+    
+    <div class="user-info">
+      <span>Admin</span>
+      <i class="bi bi-person-circle"></i>
+    </div>
+  </header>
+
+
+  <aside class="sidebar" [class.aberto]="menuAberto">
+    
+    <div class="sidebar-header">
+      <div class="brand">
+        <img src="imagem/ford.png" alt="Logo Menu" class="sidebar-logo">
+      </div>
+      
+      <i class="bi bi-x-lg btn-fechar" (click)="fecharMenu()"></i>
+    </div>
+
+    <ul class="menu-list">
+      <a routerLink="/home" routerLinkActive="active"><li class="menu-item" (click)="fecharMenu()">
+        <i class="bi bi-house-door"></i>
+        <span>Home</span>
+      </li></a>
+      <a routerLink="/dashboard" routerLinkActive="active"><li class="menu-item active" (click)="fecharMenu()">
+        <i class="bi bi-speedometer2"></i>
+        <span>Dashboard</span>
+      </li></a>
+      
+    </ul>
+
+    <div class="sidebar-footer" (click)="sair()">
+      <i class="bi bi-box-arrow-left"></i>
+      <span>Sair</span>
+    </div>
+  </aside>
+<div class="dashboard-content-wrapper">  
+    <h2>Dashboard de Veículos Ford</h2>
+
+    <div class="dashboard-card search-model-card">
+        <h3>Buscar Veículo por Modelo</h3>
+        <input 
+            type="text" 
+            placeholder="Digite o nome do modelo..." 
+            [(ngModel)]="searchCodeTerm" 
+            (input)="searchVehicleData()"
+        >
+        <select [(ngModel)]="selectedVehicleId" (change)="selectVehicleModel()">
+            <option [ngValue]="null">Selecione um modelo</option>
+            <option *ngFor="let vehicle of availableVehicles" [ngValue]="vehicle.id">
+                {{ vehicle.vehicle }}
+            </option>
+        </select>
+    </div>
+
+    <div class="dashboard-main-area">
+        <div class="dashboard-card vehicle-display-card">
+            <img [src]="selectedVehicleImage" alt="Imagem do Veículo" *ngIf="selectedVehicleImage">
+            <p *ngIf="!selectedVehicleImage">Selecione um modelo para ver a imagem.</p>
+        </div>
+
+        <div class="dashboard-data-metrics">
+            <div class="dashboard-card metric-card">
+                <h4>Total de Vendas</h4>
+                <p>{{ totalSales | number }}</p>
+            </div>
+            <div class="dashboard-card metric-card">
+                <h4>Veículos Conectados</h4>
+                <p>{{ connectedVehicles | number }}</p>
+            </div>
+            <div class="dashboard-card metric-card">
+                <h4>Software Atualizado</h4>
+                <p>{{ updatedSoftwareVehicles | number }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-card vehicle-data-table-card">
+        <h3>Buscar Dados do Veículo por Código</h3>
+        <input 
+            type="text" 
+            placeholder="Digite o código do veículo (ex: 2FRHDUYS2Y63NHD22454)"
+            [(ngModel)]="searchCodeTerm"
+        >
+        <button (click)="searchVehicleData()">Buscar Dados</button>
+
+        <div class="vehicle-details" *ngIf="vehicleData">
+            <h4>Detalhes do Modelo: {{ vehicleData.id }}</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Velocidade</td><td>{{ vehicleData.odometro }}</td></tr>
+                    <tr><td>Nível de Combustível</td><td>{{ vehicleData.nivelCombustivel }}</td></tr>
+                    <tr><td>Pressão dos Pneus</td><td>{{ vehicleData.status }}</td></tr>
+                    <tr><td>Temperatura do Motor</td><td>{{ vehicleData.lat }}</td></tr>
+                    <tr><td>Vida Útil do Óleo</td><td>{{ vehicleData.long }}</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p *ngIf="!vehicleData && searchCodeTerm && searched">Nenhum dado encontrado para o código {{ searchCodeTerm }}.</p>
+    </div>
+</div>
